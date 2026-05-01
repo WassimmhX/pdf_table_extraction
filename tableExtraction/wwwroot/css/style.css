@@ -1,0 +1,322 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fjalla+One&display=swap');
+body {
+    padding: 0;
+    margin: 0;
+    overflow-y : hidden;
+}
+
+.hero {
+    width: 100%;
+    
+    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.title-container {
+    text-align: center;
+    padding-top: 90px;
+    text-decoration: underline;
+    color: white;
+    font-weight: bold;
+    font-family: "Fjalla One" ,sans-serif;
+}
+
+#input-file {
+    height: 40%;
+}
+
+#drop-area {
+    width: 450px;
+    height: 350px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    background-color: white;
+}
+
+#img-view {
+    width: 100%;
+    height: 70%;
+    border-radius: 20px;
+    background: #f7f8ff;
+    cursor: pointer;
+    border: dashed 2px #885393;
+}
+
+    #img-view img {
+        width: 100px;
+        margin-top: 25px;
+    }
+
+    #img-view span {
+        display: block;
+        font-size: 12px;
+        color: #777;
+        margin-top: 15px;
+    }
+
+.uploaded {
+    margin: 10px 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: #a5a5a5;
+}
+
+.showfilebox {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    box-shadow: #0000000d 0px 0px 0px 1px,#d1d5db3d 0px 0px 0px 1px inset;
+}
+
+    .showfilebox .left {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 90%;
+    }
+
+.filetype {
+    background: #e7baff;
+    color: #fff;
+    padding: 5px 5px;
+    font-size: 20px;
+    width: 20%;
+    margin-right: 10px;
+    text-transform: capitalize;
+    font-weight: 700;
+    border-radius: 3px;
+    -webkit-border-radius: 3px;
+}
+
+.left h3 {
+    font-weight: 600;
+    font-size: 14px;
+    color: #292F42;
+    margin: 0;
+}
+
+.right span {
+    background: #18a7ff;
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    font-size: 18px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+}
+
+.filewrapper {
+    overflow-y: auto;
+    height: 28%;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 20px 30px;
+    border-radius: 25px;
+    font-size: 20px;
+    font-weight: 700;
+    background-color: transparent;
+    color: white;
+    border: 2px solid white; /* Specify the border color */
+    position: relative;
+    cursor: pointer;
+    overflow: hidden; /* Ensure the pseudo-element doesn’t overflow */
+    z-index: 1; /* Make sure the button content is above the pseudo-element */
+}
+
+    .btn::after {
+        content: "";
+        background: purple;
+        height: 100%;
+        width: 0%;
+        position: absolute;
+        border-radius: 25px;
+        top: 0;
+        left: 0;
+        transition: all 0.2s linear; 
+        z-index: -1; 
+    }
+
+    .btn:hover::after {
+        width: 100%;
+    }
+
+    .btn:hover {
+        color: white;
+        transform: scale(1.03);
+    }
+.loadingicon {
+    height:40px;
+    z-index: 22;
+    transition: all 0.9s linear;
+}
+
+.loadingicon {
+    animation: rotate 2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0turn);
+    }
+
+    100% {
+        transform: rotate(1turn);
+    }
+}
+
+.no-display {
+    display: none;
+}
+
+.download-page {
+    width: 100%;
+    height: 72%;
+    position: fixed;
+    bottom: -100%; /* Start off-screen */
+    left: 0;
+    right: 0;
+    background-color: whitesmoke;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: bottom 0.3s ease; /* Smooth transition */
+}
+
+.closebtn {
+    cursor: pointer;
+}
+
+* {
+    font-family: arial;
+}
+
+.download-list {
+    width: 40%;
+    height: 40%;
+    border: 2px dashed purple;
+    margin-top: 20px;
+    border-radius: 20px;
+    z-index: 9999;
+    overflow-y: auto;
+    padding-top: 10px;
+}
+
+.file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    padding: 10px 60px;
+}
+
+    .file:hover {
+        background-color: #e8e3e3;
+    }
+
+    .file img {
+        width: 35px;
+    }
+
+    .file p {
+        font-size: 18px;
+        text-transform: capitalize;
+        margin-top: 1px;
+        margin-bottom: 1px;
+    }
+
+.downloadbtn1 {
+    border: none;
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+    cursor: pointer;
+    transition: all .3s linear;
+    background-color: transparent;
+}
+
+    .downloadbtn1:hover {
+        background-color: purple;
+    }
+
+    .downloadbtn1 img {
+        transition: all .3s linear;
+    }
+
+        .downloadbtn1 img:hover {
+            filter: invert(100%) brightness(200%);
+        }
+.openPage {
+    border-radius: 50%;
+    width:50px;
+    height:50px;
+    align-items:center;
+    align-content:center;
+    background-color: transparent;
+    color: white;
+    border: 2px solid white; /* Specify the border color */
+    position: relative;
+    cursor: pointer;
+    overflow: hidden; /* Ensure the pseudo-element doesn’t overflow */
+    z-index: 1; /* Make sure the button content is above the pseudo-element */
+}
+
+    .openPage::after {
+        content: "";
+        background: purple;
+        height: 100%;
+        width: 0%;
+        position: absolute;
+        border-radius: 25px;
+        top: 0;
+        left: 0;
+        transition: all 0.1s linear; /* Animate the width smoothly */
+        z-index: -1; /* Ensure this stays behind the button text */
+    }
+
+    .openPage:hover::after {
+        width: 100%;
+    }
+
+    .openPage:hover {
+        color: white;
+        transform: scale(1.03);
+    }
+
+.newBtn {
+    padding: 20px 30px;
+    border-radius: 25px;
+    font-size: 20px;
+    
+    background-color: transparent;
+    
+    border: 2px solid white; /* Specify the border color */
+    display:flex  ; 
+    align-items:center ; 
+    justify-content: center ;
+
+}
+.main-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background: linear-gradient(#e7baff,#c2b6d9);
+}
+*{
+    user-select : none ;
+}

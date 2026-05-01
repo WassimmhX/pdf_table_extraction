@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    
+}
+<html>
+    
+    <head>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>
+            Extract tables from pdfs 
+        </title>
+        <link href="~/css/style.css" rel="stylesheet" />
+    </head>
+    <body>
+        
+        <div class="main-container">
+            <div class="title-container"><h1 class="title">Extract Tables From Pdfs</h1></div>
+            <div class="hero">
+
+                <div id="drop-area">
+                    <label for="input-file" id="img-view">
+                        <div>
+                            <input type="file" id="input-file" accept=".pdf" hidden />
+                            <img src="~/images/508-icon.png" />
+                            <p>Drag and Drop or click here<br />to upload</p>
+                        </div>
+                    </label>
+                    <h3 class="uploaded">Uploaded Documents</h3>
+                    <div class="filewrapper" id="filewrapper">
+                    </div>
+                    <button id="downloadButton" class="btn">
+                        <span id="downloadButtonText" class="textBtn">Extract</span>
+                        <img src="~/images/loading.png" class="loadingicon" hidden id="downloadButtonImg" />
+                    </button>
+                    <button id="openPage" class="openPage" hidden><img src="~/images/icons8-en-haut-30.png" style="filter:invert(100%)" /></button>
+                    <p id="waitMes"></p>
+                </div>
+            </div>
+            <div class="download-page">
+                <img src="~/images/down-arrow-circle-regular-24.png" class="closebtn" />
+                <div class="head">
+                    <h3>You can donwload your extracted tables from here !</h3>
+
+                </div>
+
+                <div id="downloadList" class="download-list">
+                </div>
+            </div>
+
+
+        </div>
+    <script src="~/js/script.js"></script>
+    </body>
+</html>
